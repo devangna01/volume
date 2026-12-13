@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Daily Volume</title>
+<link rel="stylesheet" href="./volume-page.css">
+<script defer src="./xlsx.full.min.js"></script>
+<script defer src="./calculator.min.js"></script>
+</head>
+<body>
+<header class="masthead"><div class="wrap"><strong>Operations / Daily Volume</strong><small>Today · <time id="today"></time></small></div></header>
+<main class="wrap">
+  <h1>Daily Volume</h1>
+  <section id="trade" aria-labelledby="trade-heading">
+    <div class="section-heading"><h2 id="trade-heading">Trade sheet</h2><span id="engine"></span></div>
+    <div class="import-panel">
+      <label for="trade-input">Paste trade rows</label>
+      <p>Copy from A1 in Excel, including the headers and Report Date in column AY.</p>
+      <textarea id="trade-input" rows="2" spellcheck="false" autocomplete="off" placeholder="Click here and press Ctrl+V"></textarea>
+      <p class="status" id="trade-status" role="status">Ready for trade data.</p>
+    </div>
+    <p class="report-date" id="trade-date" hidden></p>
+    <div class="tables" id="trade-tables"></div>
+  </section>
+  <section id="agency" aria-labelledby="agency-heading">
+    <div class="section-heading"><h2 id="agency-heading">Agency settlements</h2></div>
+    <div class="import-panel">
+      <div class="agency-inputs">
+        <div id="drop-zone" class="drop-zone">
+          <label for="agency-file">Drop or browse for a workbook</label>
+          <p>Choose the daily .xls or .xlsx attachment.</p>
+          <input type="file" id="agency-file" accept=".xls,.xlsx">
+        </div>
+        <div>
+          <label for="agency-input">Or paste agency rows</label>
+          <p>Copy from A1, including the title, headers, and all source columns.</p>
+          <textarea id="agency-input" rows="2" spellcheck="false" autocomplete="off" placeholder="Click here and press Ctrl+V"></textarea>
+        </div>
+      </div>
+      <p class="status" id="agency-status" role="status">Ready for the agency report.</p>
+    </div>
+    <p id="prepare" hidden><a download href="./Prepare%20Agency%20Workbook.ps1">Download the Excel preparation helper</a> to delete the specified columns and recalculate a separate copy in Excel.</p>
+    <p class="report-date" id="agency-date" hidden></p>
+    <div class="tables" id="agency-tables"></div>
+  </section>
+  <footer>Calculations run on this device.</footer>
+</main>
+</body></html>
