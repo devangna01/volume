@@ -97,7 +97,7 @@ def calculate(text):
             closer = row[38].strip().casefold()
             if closer in {"", "blr"}:
                 report.blr.add(age, old)
-            elif closer == "dal":
+            elif closer in {"dal", "proest"}:
                 report.dal.add(age, old)
             buy = row[11].strip().casefold() in ENTITIES
             sell = row[5].strip().casefold() in ENTITIES

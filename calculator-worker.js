@@ -5,7 +5,7 @@ async function start() {
   const base = new URL(".", self.location.href).href;
   const [python, response] = await Promise.all([
     loadPyodide({indexURL: base}),
-    fetch(new URL("volume.py", base))
+    fetch(new URL("volume.py" + new URL(self.location.href).search, base))
   ]);
   if (!response.ok) throw new Error("Could not load volume.py");
   python.FS.writeFile("volume.py", new Uint8Array(await response.arrayBuffer()));
